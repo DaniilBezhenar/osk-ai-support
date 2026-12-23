@@ -14,6 +14,6 @@ export function validateResult(value,selected){
 }
 export function demoAnalysis(text,kb){
  if(isInjection(text))return {...safeEscalation('Найдена попытка подменить инструкции. Запрос не отправляется.','security'),source:'demo'}
- const a=retrieve(text,kb)[0];if(!a)return {...safeEscalation('В демобазе нет основания для ответа.'),source:'demo'}
- return {category:a.category,priority:/429|завис|недоступ/iu.test(text)?'Высокий':'Обычный',explanation:'Демонстрационное правило: совпадение с ключевыми словами статьи '+a.id+'. Не ответ AI.',draft:a.body,citations:[a.id],escalate:false,model:null,source:'demo'}
+ const a=retrieve(text,kb)[0];if(!a)return {...safeEscalation('В базе знаний нет подтверждённого основания для ответа.'),source:'demo'}
+ return {category:a.category,priority:/429|завис|недоступ/iu.test(text)?'Высокий':'Обычный',explanation:'Локальное правило: совпадение с ключевыми словами статьи '+a.id+'. Не ответ AI.',draft:a.body,citations:[a.id],escalate:false,model:null,source:'demo'}
 }
